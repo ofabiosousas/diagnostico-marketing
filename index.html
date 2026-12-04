@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Diagnóstico Gratuito de Marketing & Vendas</title>
+
+  <!-- META PIXEL CODE AQUI -->
+
+  <!-- Fonte Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            surface: '#0f172a',
+            surfaceLight: '#1e293b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Fundo sutil premium sem distrações */
+    .bg-ambient {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 100%, rgba(56, 189, 248, 0.08), transparent 60%);
+    }
+
+    /* Transições suaves entre telas e perguntas */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .question-fade {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Contraste obrigatório nos inputs e proteção contra autofill claro */
+    .dark-input {
+      background-color: #1e293b !important;
+      border: 1.5px solid #334155 !important;
+      color: #f8fafc !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dark-input::placeholder {
+      color: #94a3b8 !important;
+      opacity: 1;
+    }
+
+    .dark-input:focus {
+      outline: none;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .dark-input:-webkit-autofill,
+    .dark-input:-webkit-autofill:hover,
+    .dark-input:-webkit-autofill:focus,
+    .dark-input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #f8fafc !important;
+      border: 1.5px solid #334155 !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Botão CTA pulsante de alta conversão */
+    @keyframes ctaPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55), 0 12px 28px -8px rgba(16, 185, 129, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 16px 34px -6px rgba(16, 185, 129, 0.6);
+      }
+    }
+
+    .btn-cta-pulse {
+      animation: ctaPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Cartão de alternativa do quiz */
+    .option-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1.5px solid rgba(51, 65, 85, 0.85);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-card:hover {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .option-card:active {
+      transform: scale(0.985);
+    }
+
+    .option-card.selected {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: #10b981;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.45), 0 8px 20px -8px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Medidor SVG circular */
+    .gauge-circle {
+      transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Barras horizontais dos pilares */
+    .pillar-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-ambient text-slate-50 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div class="mx-auto flex min-h-[100dvh] w-full max-w-lg flex-col justify-between px-4 py-5 sm:px-6 sm:py-8">
+
+    <!-- Topo minimalista -->
+    <header class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 ring-1 ring-emerald-500/35">
+          <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+        </div>
+        <span id="agency-name-header" class="text-sm font-bold tracking-tight text-slate-200">Gênese Digital</span>
+      </div>
+      <span class="rounded-full border border-slate-800 bg-slate-900/80 px-2.5 py-1 text-[11px] font-medium text-slate-400">
+        Diagnóstico 360°
+      </span>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DAS TELAS -->
+    <main class="flex flex-1 flex-col justify-center py-2">
+
+      <!-- ========================================================= -->
+      <!-- 1. TELA INICIAL (CAPA DE ALTA CONVERSÃO)                  -->
+      <!-- ========================================================= -->
+      <section id="screen-start" class="screen active visible flex-col" aria-label="Tela inicial">
+        <div class="rounded-3xl border border-slate-800/90 bg-slate-900/75 p-6 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-8">
+          <!-- Badge -->
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
+              DIAGNÓSTICO GRATUITO • 2 MINUTOS
+            </span>
+          </div>
+
+          <!-- Título forte -->
+          <h1 class="text-[26px] font-extrabold leading-[1.18] tracking-tight text-white sm:text-[31px]">
+            Descubra por que o seu Instagram ainda não gera vendas previsíveis
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="mt-4 text-[15px] leading-relaxed text-slate-300 sm:text-base">
+            Responda 8 perguntas rápidas e receba uma nota de 0 a 100 com os principais gargalos do seu negócio hoje.
+          </p>
+
+          <!-- Prova rápida de valor (3 micro-itens limpos) -->
+          <div class="mt-6 grid grid-cols-1 gap-2.5 border-y border-slate-800/80 py-4 text-xs text-slate-300 sm:text-[13px]">
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Análise dos <strong>4 pilares</strong> que sustentam vendas no Instagram</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Identificação automática dos seus <strong>2 gargalos prioritários</strong></span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Plano prático com <strong>3 ações imediatas</strong> para destravar resultados</span>
+            </div>
+          </div>
+
+          <!-- Botão principal grande -->
+          <button
+            id="btn-start-quiz"
+            type="button"
+            class="mt-6 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 px-6 py-4 text-base font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition-all hover:bg-emerald-400 active:scale-[0.985] focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+          >
+            <span>Começar Diagnóstico Agora</span>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+
+          <p class="mt-3.5 text-center text-[11px] text-slate-400">
+            100% gratuito • Resultado imediato na tela
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 2. QUIZ INTERATIVO (8 PERGUNTAS — 1 POR TELA)             -->
+      <!-- ========================================================= -->
+      <section id="screen-quiz" class="screen flex-col" aria-label="Questionário de diagnóstico">
+        <!-- Barra de progresso -->
+        <div class="mb-5">
+          <div class="mb-2 flex items-center justify-between text-xs font-semibold">
+            <span id="quiz-pillar-label" class="text-emerald-400">Pilar 1 • Posicionamento & Vitrine</span>
+            <span id="quiz-counter" class="text-slate-400">Pergunta 1 de 8</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+            <div
+              id="quiz-progress-bar"
+              class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300 ease-out"
+              style="width: 12.5%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Cartão da pergunta -->
+        <div id="quiz-card" class="rounded-3xl border border-slate-800/90 bg-slate-900/75 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-7">
+          <h2 id="quiz-question-text" class="text-lg font-bold leading-snug text-white sm:text-xl">
+            <!-- Injetado via JS -->
+          </h2>
+
+          <div id="quiz-options" class="mt-5 flex flex-col gap-3" role="radiogroup" aria-labelledby="quiz-question-text">
+            <!-- Alternativas injetadas via JS -->
+          </div>
+
+          <!-- Navegação auxiliar -->
+          <div class="mt-6 flex items-center justify-between gap-3 pt-1">
+            <button
+              id="btn-prev-question"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-400 transition hover:bg-slate-800/70 hover:text-slate-200 disabled:pointer-events-none disabled:opacity-30"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Voltar</span>
+            </button>
+
+            <button
+              id="btn-next-question"
+              type="button"
+              class="hidden items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 active:scale-[0.98]"
+            >
+              <span id="btn-next-label">Próxima</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3. TELA DE IDENTIFICAÇÃO (ANTES DO RESULTADO)             -->
+      <!-- ========================================================= -->
+      <section id="screen-lead" class="screen flex-col" aria-label="Identificação para liberar resultado">
+        <div class="rounded-3xl border border-slate-800/90 bg-slate-900/75 p-6 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-8">
+          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <path d="m9 11 3 3L22 4" />
+            </svg>
+          </div>
+
+          <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-[26px]">
+            Seu diagnóstico está pronto!
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Preencha abaixo para liberar sua nota detalhada e o plano de ação.
+          </p>
+
+          <form id="lead-form" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="input-nome" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                Seu Nome
+              </label>
+              <input
+                id="input-nome"
+                name="nome"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="Ex: Lucas Ferreira"
+                class="dark-input w-full rounded-xl px-4 py-3.5 text-sm font-medium"
+              />
+            </div>
+
+            <div>
+              <label for="input-empresa" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                Nome da Empresa
+              </label>
+              <input
+                id="input-empresa"
+                name="empresa"
+                type="text"
+                autocomplete="organization"
+                required
+                placeholder="Ex: Clínica Odonto Prime"
+                class="dark-input w-full rounded-xl px-4 py-3.5 text-sm font-medium"
+              />
+            </div>
+
+            <div>
+              <label for="input-instagram" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                @ do Instagram
+              </label>
+              <input
+                id="input-instagram"
+                name="instagram"
+                type="text"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                placeholder="Ex: @suaempresa"
+                class="dark-input w-full rounded-xl px-4 py-3.5 text-sm font-medium"
+              />
+            </div>
+
+            <p id="lead-error" class="hidden rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-300" role="alert"></p>
+
+            <button
+              id="btn-submit-lead"
+              type="submit"
+              class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-4 text-base font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition-all hover:bg-emerald-400 active:scale-[0.985]"
+            >
+              <span>Ver Meu Resultado Agora</span>
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button
+              id="btn-back-to-quiz"
+              type="button"
+              class="w-full py-2 text-center text-xs font-medium text-slate-400 transition hover:text-slate-200"
+            >
+              ← Revisar última resposta
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4. TELA DE RESULTADO (ALTA CONVERSÃO)                     -->
+      <!-- ========================================================= -->
+      <section id="screen-result" class="screen flex-col gap-4" aria-label="Resultado do diagnóstico">
+
+        <!-- Card 1: Nota Geral + Medidor Circular SVG + Nível -->
+        <div class="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-6 text-center shadow-2xl shadow-black/40 backdrop-blur-sm">
+          <p id="result-user-subtitle" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Diagnóstico personalizado
+          </p>
+
+          <!-- Medidor Circular SVG -->
+          <div class="relative mx-auto my-5 flex h-48 w-48 items-center justify-center">
+            <svg class="h-full w-full -rotate-90 transform" viewBox="0 0 192 192" aria-hidden="true">
+              <circle
+                cx="96"
+                cy="96"
+                r="82"
+                fill="none"
+                stroke="#1e293b"
+                stroke-width="13"
+              />
+              <circle
+                id="score-gauge-arc"
+                class="gauge-circle"
+                cx="96"
+                cy="96"
+                r="82"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="13"
+                stroke-linecap="round"
+                stroke-dasharray="515.22"
+                stroke-dashoffset="515.22"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-4">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sua Nota</span>
+              <span id="score-number" class="mt-1 text-[42px] font-extrabold leading-none tracking-tight text-white">0</span>
+              <span class="mt-1 text-xs font-semibold text-slate-400">de 100 pontos</span>
+            </div>
+          </div>
+
+          <!-- Badge de Nível -->
+          <div id="score-level-badge" class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold sm:text-sm">
+            <!-- Injetado via JS -->
+          </div>
+
+          <p id="score-level-desc" class="mx-auto mt-3 max-w-sm text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+            <!-- Injetado via JS -->
+          </p>
+        </div>
+
+        <!-- Card 2: Gráfico de Barras Horizontais dos 4 Pilares -->
+        <div class="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-5 shadow-xl shadow-black/30 sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white sm:text-base">
+              Raio-X dos 4 Pilares
+            </h3>
+            <span class="text-[11px] font-medium text-slate-400">Nota de 0 a 25</span>
+          </div>
+
+          <div id="pillars-chart" class="space-y-4">
+            <!-- Barras horizontais injetadas via JS -->
+          </div>
+        </div>
+
+        <!-- Card 3: 3 Ações Imediatas Recomendadas -->
+        <div class="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-5 shadow-xl shadow-black/30 sm:p-6">
+          <div class="mb-4 flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm font-bold text-white sm:text-base">
+                3 Ações Imediatas Recomendadas
+              </h3>
+              <p class="text-[11px] text-slate-400">Baseadas nos seus 2 pilares mais fracos</p>
+            </div>
+          </div>
+
+          <div id="recommended-actions" class="space-y-3">
+            <!-- Ações dinâmicas injetadas via JS -->
+          </div>
+        </div>
+
+        <!-- Card 4: CTA Principal WhatsApp + Botão Refazer -->
+        <div class="rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/10 to-slate-900/90 p-5 text-center shadow-2xl shadow-emerald-950/30 sm:p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+            Próximo Passo Recomendado
+          </p>
+          <h3 class="mt-1.5 text-lg font-extrabold leading-snug text-white">
+            Quer destravar esses gargalos com um plano sob medida?
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Envie seu resultado para a equipe da <span id="agency-name-cta" class="font-semibold text-white">Gênese Digital</span> e agende sua reunião estratégica gratuita.
+          </p>
+
+          <a
+            id="btn-whatsapp-cta"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta-pulse mt-5 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-5 py-4 text-sm font-extrabold text-slate-950 transition hover:bg-green-400 active:scale-[0.985] sm:text-[15px]"
+          >
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+            <span id="btn-whatsapp-text">Agendar Reunião de Diagnóstico no WhatsApp</span>
+          </a>
+
+          <button
+            id="btn-restart"
+            type="button"
+            class="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-3 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Refazer Diagnóstico</span>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Rodapé discreto -->
+    <footer class="mt-6 text-center text-[11px] text-slate-500">
+      © <span id="footer-year"></span> <span id="agency-name-footer">Gênese Digital</span> • Diagnóstico de Marketing & Vendas
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO FÁCIL — EDITE OS DADOS DA SUA AGÊNCIA AQUI
+    // =========================================================================
+    const CONFIG = {
+      nomeAgencia: "Gênese Digital",
+      // Troque pelo número real do WhatsApp com DDI + DDD + número (somente dígitos, sem +, espaços ou traços)
+      whatsappNumero: "5562992172744",
+      textoBotaoFinal: "Agendar Reunião de Diagnóstico no WhatsApp"
+    };
+
+    // =========================================================================
+    // ESTRUTURA DOS 4 PILARES E 8 PERGUNTAS (PESOS: 0, 4, 8 e 12.5 = 100 PTS)
+    // =========================================================================
+    const PILARES = [
+      { id: "posicionamento", nome: "Posicionamento & Vitrine", curto: "Posicionamento" },
+      { id: "conteudo", nome: "Conteúdo & Audiovisual", curto: "Conteúdo" },
+      { id: "trafego", nome: "Atração & Tráfego Pago", curto: "Tráfego Pago" },
+      { id: "conversao", nome: "Conversão & Vendas", curto: "Conversão" }
+    ];
+
+    const PERGUNTAS = [
+      {
+        id: 1,
+        pilarId: "posicionamento",
+        pilarTitulo: "Pilar 1 • Posicionamento & Vitrine",
+        texto: "Quando um cliente novo entra no seu Instagram hoje, em 5 segundos ele entende claramente o que você vende e por que comprar de você?",
+        opcoes: [
+          { pontos: 0, texto: "Não. A bio é confusa, sem proposta clara e quem entra não entende de imediato o que faço." },
+          { pontos: 4, texto: "Mais ou menos. Dá para notar o segmento, mas não fica claro meu diferencial nem o próximo passo." },
+          { pontos: 8, texto: "Na maior parte sim. A bio explica o serviço e tem link, mas ainda falta reforçar autoridade." },
+          { pontos: 12.5, texto: "Sim, na hora. Bio, destaques e posts fixados deixam claro o que vendo, para quem é e meu diferencial." }
+        ]
+      },
+      {
+        id: 2,
+        pilarId: "posicionamento",
+        pilarTitulo: "Pilar 1 • Posicionamento & Vitrine",
+        texto: "A identidade visual do seu perfil (fotos, cores, bio e destaques) transmite o nível de profissionalismo do valor que você cobra?",
+        opcoes: [
+          { pontos: 0, texto: "Não transmite. O perfil parece amador ou desatualizado e sinto que isso derruba meu valor percebido." },
+          { pontos: 4, texto: "É inconsistente. Misturo alguns posts bons com artes genéricas ou fotos sem padrão visual." },
+          { pontos: 8, texto: "É organizado e limpo, mas ainda parecido com a concorrência e pouco memorável." },
+          { pontos: 12.5, texto: "Sim, totalmente. O visual é profissional, coerente e sustenta o preço que eu cobro com autoridade." }
+        ]
+      },
+      {
+        id: 3,
+        pilarId: "conteudo",
+        pilarTitulo: "Pilar 2 • Conteúdo & Audiovisual",
+        texto: "Como está a frequência e a qualidade de gravação/edição dos seus vídeos (Reels) e criativos hoje?",
+        opcoes: [
+          { pontos: 0, texto: "Quase não gravo vídeos ou publico raramente, com iluminação ruim e edição muito básica." },
+          { pontos: 4, texto: "Posto só quando sobra tempo, sem roteiro nem padrão constante de gravação e edição." },
+          { pontos: 8, texto: "Tenho boa frequência e imagem decente, mas ainda falta ritmo, ganchos fortes e estratégia de retenção." },
+          { pontos: 12.5, texto: "Consistente e profissional: vídeos frequentes, boa captação, edição dinâmica e roteiros pensados para vender." }
+        ]
+      },
+      {
+        id: 4,
+        pilarId: "conteudo",
+        pilarTitulo: "Pilar 2 • Conteúdo & Audiovisual",
+        texto: "Seu conteúdo atual atrai pessoas realmente interessadas em comprar ou só gera curtidas de amigos e curiosos?",
+        opcoes: [
+          { pontos: 0, texto: "Quase só amigos, familiares ou curiosos. O conteúdo raramente gera pedidos de orçamento." },
+          { pontos: 4, texto: "Gera algumas visualizações e curtidas, mas pouquíssimas mensagens de clientes qualificados." },
+          { pontos: 8, texto: "Atrai parte do público certo e gera alguns contatos, mas ainda sem regularidade ou foco comercial." },
+          { pontos: 12.5, texto: "Atrai compradores qualificados com frequência, quebra objeções e gera demanda direta no Direct/WhatsApp." }
+        ]
+      },
+      {
+        id: 5,
+        pilarId: "trafego",
+        pilarTitulo: "Pilar 3 • Atração & Tráfego Pago",
+        texto: "Como novos clientes descobrem a sua empresa hoje? (Só indicação/orgânico vs. campanhas estruturadas de anúncios).",
+        opcoes: [
+          { pontos: 0, texto: "Dependo praticamente 100% de indicação boca a boca ou sorte no orgânico; não invisto em anúncios." },
+          { pontos: 4, texto: "Só aperto o botão 'Turbinar Publicação' de vez em quando, sem estratégia nem segmentação avançada." },
+          { pontos: 8, texto: "Já rodo anúncios no Gerenciador, mas sem funil bem estruturado ou testes constantes de criativos." },
+          { pontos: 12.5, texto: "Tenho campanhas estruturadas rodando continuamente e trazendo novos potenciais clientes todos os dias." }
+        ]
+      },
+      {
+        id: 6,
+        pilarId: "trafego",
+        pilarTitulo: "Pilar 3 • Atração & Tráfego Pago",
+        texto: "Se você investir em anúncios hoje, você sabe exatamente quanto custa cada novo contato (lead) ou venda?",
+        opcoes: [
+          { pontos: 0, texto: "Não faço ideia. Não acompanho métricas nem consigo medir o retorno real do investimento." },
+          { pontos: 4, texto: "Olho só curtidas, alcance ou valor gasto, sem saber quanto custa cada contato ou cliente novo." },
+          { pontos: 8, texto: "Acompanho o custo por mensagem/lead, mas ainda não cruzo com quantas vendas realmente fecharam." },
+          { pontos: 12.5, texto: "Sim, controlo tudo: sei meu custo por lead, taxa de conversão e retorno sobre o que invisto." }
+        ]
+      },
+      {
+        id: 7,
+        pilarId: "conversao",
+        pilarTitulo: "Pilar 4 • Conversão & Vendas",
+        texto: "Quando alguém chama no Direct ou WhatsApp perguntando preço, existe um roteiro claro de atendimento ou as conversas esfriam?",
+        opcoes: [
+          { pontos: 0, texto: "Passo o preço direto ou demoro para responder, e a maioria visualiza e não responde mais." },
+          { pontos: 4, texto: "Respondo no improviso conforme o dia e quase nunca faço acompanhamento (follow-up) depois." },
+          { pontos: 8, texto: "O atendimento é rápido e educado, mas ainda sem roteiro de qualificação, objeções e follow-up." },
+          { pontos: 12.5, texto: "Tenho roteiro comercial validado: resposta ágil, perguntas de diagnóstico, oferta clara e rotina de follow-up." }
+        ]
+      },
+      {
+        id: 8,
+        pilarId: "conversao",
+        pilarTitulo: "Pilar 4 • Conversão & Vendas",
+        texto: "Você tem previsibilidade de quantos novos clientes vão fechar no próximo mês?",
+        opcoes: [
+          { pontos: 0, texto: "Nenhuma. Cada mês é uma montanha-russa e fico torcendo para aparecerem clientes." },
+          { pontos: 4, texto: "Muito baixa. Tenho uma estimativa vaga, mas dependo demais de indicações ou meses atípicos." },
+          { pontos: 8, texto: "Razoável. Consigo prever uma média, mas ainda não sei exatamente o que ajustar para crescer." },
+          { pontos: 12.5, texto: "Alta previsibilidade. Conheço meus números de ponta a ponta e sei como escalar as vendas com controle." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // BANCO DE AÇÕES IMEDIATAS DINÂMICAS POR PILAR
+    // =========================================================================
+    const ACOES_POR_PILAR = {
+      posicionamento: [
+        {
+          titulo: "Reestruture sua Bio e os 3 Posts Fixados em 48h",
+          descricao: "Deixe explícito na primeira linha o que você faz, para quem é e um CTA direto para WhatsApp. Fixe: 1) Sua oferta principal, 2) Provas sociais reais e 3) Como funciona o atendimento."
+        },
+        {
+          titulo: "Padronize sua vitrine e destaques estratégicos",
+          descricao: "Organize destaques essenciais (Comece Aqui, Resultados, Serviços, Dúvidas) e unifique fotos, cores e tipografia para elevar o valor percebido antes mesmo do cliente chamar."
+        }
+      ],
+      conteudo: [
+        {
+          titulo: "Troque conteúdo genérico por Reels de fundo de funil",
+          descricao: "Grave 3 vídeos curtos por semana atacando dores reais, bastidores do serviço e objeções de preço — sempre começando com um gancho forte nos primeiros 3 segundos."
+        },
+        {
+          titulo: "Crie uma rotina simples de captação com foco comercial",
+          descricao: "Separe 2 horas por semana para gravar em lote com boa iluminação, áudio limpo e legenda dinâmica, encerrando cada vídeo com uma chamada clara para o Direct ou WhatsApp."
+        }
+      ],
+      trafego: [
+        {
+          titulo: "Saia do 'Turbinar' e ative uma campanha de captação contínua",
+          descricao: "Estruture anúncios no Gerenciador de Anúncios direcionando público qualificado para o WhatsApp ou perfil com criativos focados no principal problema que sua empresa resolve."
+        },
+        {
+          titulo: "Instale rastreamento e controle de Custo por Lead",
+          descricao: "Configure o Pixel e uma planilha simples semanal com: valor investido, leads recebidos, custo por lead e vendas fechadas para escalar apenas o que dá lucro."
+        }
+      ],
+      conversao: [
+        {
+          titulo: "Pare de mandar preço seco: implemente um script de 3 etapas",
+          descricao: "Responda rápido, faça 2 perguntas curtas para entender a necessidade do cliente, apresente o valor da solução e só então envie o preço com próximo passo claro."
+        },
+        {
+          titulo: "Ative uma rotina obrigatória de follow-up em 24h, 72h e 7 dias",
+          descricao: "Grande parte das vendas fecha após o 2º ou 3º contato. Retome leads que esfriaram com perguntas leves e provas sociais para recuperar dinheiro que está ficando na mesa."
+        }
+      ]
+    };
+
+    const ACOES_ESCALA_AVANCADA = [
+      {
+        pilar: "Escala Previsível",
+        titulo: "Escale verba nos criativos campeões com teste semanal",
+        descricao: "Com a base sólida, crie variações dos seus melhores anúncios toda semana para aumentar o volume de leads qualificados mantendo o custo sob controle."
+      },
+      {
+        pilar: "Otimização de Lucro",
+        titulo: "Aumente ticket médio e LTV com ofertas complementares",
+        descricao: "Estruture upsell, planos recorrentes ou reativação da base atual para extrair mais faturamento de cada cliente que já confia na sua marca."
+      },
+      {
+        pilar: "Autoridade de Mercado",
+        titulo: "Expanda sua presença audiovisual para dominar a região/nicho",
+        descricao: "Invista em criativos de maior impacto, depoimentos em vídeo e campanhas de remarketing para se tornar a escolha óbvia do seu mercado."
+      }
+    ];
+
+    // =========================================================================
+    // STORAGE SEGURO (PROTEGIDO COM TRY/CATCH PARA WEBVIEW INSTAGRAM/WHATSAPP)
+    // =========================================================================
+    const STORAGE_KEY = "diagnostico_mkt_vendas_v1";
+
+    function safeStorageGet(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignora silenciosamente em navegadores in-app com storage restrito
+      }
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (err) {
+        // Ignora silenciosamente
+      }
+    }
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const state = {
+      currentScreen: "start", // start | quiz | lead | result
+      currentQuestionIndex: 0,
+      answers: new Array(PERGUNTAS.length).fill(null), // guarda índice da opção (0..3)
+      lead: {
+        nome: "",
+        empresa: "",
+        instagram: ""
+      },
+      isAdvancing: false
+    };
+
+    // =========================================================================
+    // ELEMENTOS DO DOM
+    // =========================================================================
+    const els = {
+      agencyHeader: document.getElementById("agency-name-header"),
+      agencyCta: document.getElementById("agency-name-cta"),
+      agencyFooter: document.getElementById("agency-name-footer"),
+      footerYear: document.getElementById("footer-year"),
+      btnWhatsappText: document.getElementById("btn-whatsapp-text"),
+      btnWhatsappCta: document.getElementById("btn-whatsapp-cta"),
+
+      screens: {
+        start: document.getElementById("screen-start"),
+        quiz: document.getElementById("screen-quiz"),
+        lead: document.getElementById("screen-lead"),
+        result: document.getElementById("screen-result")
+      },
+
+      btnStart: document.getElementById("btn-start-quiz"),
+      quizPillarLabel: document.getElementById("quiz-pillar-label"),
+      quizCounter: document.getElementById("quiz-counter"),
+      quizProgressBar: document.getElementById("quiz-progress-bar"),
+      quizCard: document.getElementById("quiz-card"),
+      quizQuestionText: document.getElementById("quiz-question-text"),
+      quizOptions: document.getElementById("quiz-options"),
+      btnPrev: document.getElementById("btn-prev-question"),
+      btnNext: document.getElementById("btn-next-question"),
+      btnNextLabel: document.getElementById("btn-next-label"),
+
+      leadForm: document.getElementById("lead-form"),
+      inputNome: document.getElementById("input-nome"),
+      inputEmpresa: document.getElementById("input-empresa"),
+      inputInstagram: document.getElementById("input-instagram"),
+      leadError: document.getElementById("lead-error"),
+      btnBackToQuiz: document.getElementById("btn-back-to-quiz"),
+
+      resultUserSubtitle: document.getElementById("result-user-subtitle"),
+      scoreGaugeArc: document.getElementById("score-gauge-arc"),
+      scoreNumber: document.getElementById("score-number"),
+      scoreLevelBadge: document.getElementById("score-level-badge"),
+      scoreLevelDesc: document.getElementById("score-level-desc"),
+      pillarsChart: document.getElementById("pillars-chart"),
+      recommendedActions: document.getElementById("recommended-actions"),
+      btnRestart: document.getElementById("btn-restart")
+    };
+
+    // =========================================================================
+    // UTILITÁRIOS DE FORMATAÇÃO E CÁLCULO
+    // =========================================================================
+    function formatScore(num) {
+      const rounded = Math.round(num * 10) / 10;
+      return Number.isInteger(rounded)
+        ? String(rounded)
+        : rounded.toFixed(1).replace(".", ",");
+    }
+
+    function normalizeInstagram(raw) {
+      const cleaned = raw.trim().replace(/^@+/, "").replace(/\s+/g, "");
+      return cleaned ? "@" + cleaned : "";
+    }
+
+    function calculateResults() {
+      const pillarScores = {};
+      PILARES.forEach((p) => {
+        pillarScores[p.id] = 0;
+      });
+
+      PERGUNTAS.forEach((q, idx) => {
+        const chosenIndex = state.answers[idx];
+        if (chosenIndex !== null && q.opcoes[chosenIndex]) {
+          pillarScores[q.pilarId] += q.opcoes[chosenIndex].pontos;
+        }
+      });
+
+      const pillarsList = PILARES.map((p, index) => ({
+        ...p,
+        order: index,
+        nota: Math.round(pillarScores[p.id] * 10) / 10
+      }));
+
+      const total = Math.round(
+        pillarsList.reduce((acc, item) => acc + item.nota, 0) * 10
+      ) / 10;
+
+      // Ordena do menor para o maior para identificar os 2 pilares mais fracos
+      const sortedWeakest = [...pillarsList].sort((a, b) => {
+        if (a.nota !== b.nota) return a.nota - b.nota;
+        return a.order - b.order;
+      });
+
+      const weakestTwo = sortedWeakest.slice(0, 2);
+      const weakestIds = new Set(weakestTwo.map((p) => p.id));
+
+      return {
+        total,
+        pillarsList,
+        weakestTwo,
+        weakestIds,
+        level: getScoreLevel(total)
+      };
+    }
+
+    function getScoreLevel(score) {
+      if (score < 40) {
+        return {
+          label: "Alerta Vermelho — Dinheiro na Mesa",
+          colorHex: "#ef4444",
+          badgeClasses: "border-red-500/35 bg-red-500/15 text-red-300",
+          dotClass: "bg-red-400",
+          desc: "Seu Instagram hoje perde oportunidades todos os dias por falhas estruturais. Corrigir os 2 gargalos abaixo já gera destrave rápido de demanda."
+        };
+      }
+      if (score < 70) {
+        return {
+          label: "Em Construção — Potencial Travado",
+          colorHex: "#f59e0b",
+          badgeClasses: "border-amber-500/35 bg-amber-500/15 text-amber-300",
+          dotClass: "bg-amber-400",
+          desc: "Você já tem peças funcionando, mas gargalos claros impedem previsibilidade. Ajustes direcionados podem multiplicar suas vendas sem desperdício."
+        };
+      }
+      if (score < 90) {
+        return {
+          label: "Boa Base — Pronto para Escalar",
+          colorHex: "#38bdf8",
+          badgeClasses: "border-sky-500/35 bg-sky-500/15 text-sky-300",
+          dotClass: "bg-sky-400",
+          desc: "Sua estrutura comercial e digital está acima da média. Resolver os pontos de atenção abaixo é o que separa sua empresa da escala consistente."
+        };
+      }
+      return {
+        label: "Operação Avançada",
+        colorHex: "#10b981",
+        badgeClasses: "border-emerald-500/35 bg-emerald-500/15 text-emerald-300",
+        dotClass: "bg-emerald-400",
+        desc: "Excelente maturidade de marketing e vendas! O foco agora é otimização fina, aumento de margem e aceleração de escala com inteligência de dados."
+      };
+    }
+
+    // =========================================================================
+    // TRANSIÇÃO ENTRE TELAS
+    // =========================================================================
+    function showScreen(targetName) {
+      const currentEl = els.screens[state.currentScreen];
+      const nextEl = els.screens[targetName];
+      if (!nextEl) return;
+
+      if (currentEl && currentEl !== nextEl) {
+        currentEl.classList.remove("visible");
+        setTimeout(() => {
+          currentEl.classList.remove("active");
+          activateScreen(nextEl, targetName);
+        }, 180);
+      } else {
+        Object.keys(els.screens).forEach((key) => {
+          els.screens[key].classList.remove("active", "visible");
+        });
+        activateScreen(nextEl, targetName);
+      }
+    }
+
+    function activateScreen(nextEl, targetName) {
+      state.currentScreen = targetName;
+      nextEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nextEl.classList.add("visible");
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DO QUIZ
+    // =========================================================================
+    function renderQuestion() {
+      const idx = state.currentQuestionIndex;
+      const question = PERGUNTAS[idx];
+      const totalQuestions = PERGUNTAS.length;
+      const selectedIdx = state.answers[idx];
+
+      els.quizPillarLabel.textContent = question.pilarTitulo;
+      els.quizCounter.textContent = `Pergunta ${idx + 1} de ${totalQuestions}`;
+      els.quizProgressBar.style.width = `${((idx + 1) / totalQuestions) * 100}%`;
+
+      // Reinicia micro-animação suave do cartão
+      els.quizCard.classList.remove("question-fade");
+      void els.quizCard.offsetWidth;
+      els.quizCard.classList.add("question-fade");
+
+      els.quizQuestionText.textContent = question.texto;
+
+      const letters = ["A", "B", "C", "D"];
+      els.quizOptions.innerHTML = "";
+
+      question.opcoes.forEach((opcao, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        btn.dataset.optionIndex = String(optIdx);
+        btn.className = `option-card group flex w-full items-start gap-3.5 rounded-2xl p-4 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400/70 ${isSelected ? "selected" : ""}`;
+
+        btn.innerHTML = `
+          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
+            isSelected
+              ? "bg-emerald-500 text-slate-950"
+              : "bg-slate-800 text-slate-300 group-hover:bg-slate-700 group-hover:text-white"
+          }">
+            ${letters[optIdx]}
+          </span>
+          <span class="flex-1 text-[14px] leading-snug font-medium ${isSelected ? "text-white" : "text-slate-200"}">
+            ${opcao.texto}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => handleOptionSelect(optIdx));
+        els.quizOptions.appendChild(btn);
+      });
+
+      // Botão Voltar
+      els.btnPrev.disabled = idx === 0;
+
+      // Botão Próxima aparece quando já existe uma resposta selecionada (ex: usuário voltou)
+      if (selectedIdx !== null) {
+        els.btnNext.classList.remove("hidden");
+        els.btnNext.classList.add("inline-flex");
+        els.btnNextLabel.textContent = idx === totalQuestions - 1 ? "Finalizar" : "Próxima";
+      } else {
+        els.btnNext.classList.add("hidden");
+        els.btnNext.classList.remove("inline-flex");
+      }
+    }
+
+    function handleOptionSelect(optIdx) {
+      if (state.isAdvancing) return;
+      state.isAdvancing = true;
+
+      const idx = state.currentQuestionIndex;
+      state.answers[idx] = optIdx;
+      persistState();
+
+      // Atualiza destaque visual imediato
+      const buttons = els.quizOptions.querySelectorAll("button");
+      buttons.forEach((btn, i) => {
+        const badge = btn.querySelector("span:first-child");
+        const label = btn.querySelector("span:last-child");
+        const selected = i === optIdx;
+        btn.classList.toggle("selected", selected);
+        btn.setAttribute("aria-checked", selected ? "true" : "false");
+        if (badge) {
+          badge.className = `mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
+            selected ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300"
+          }`;
+        }
+        if (label) {
+          label.className = `flex-1 text-[14px] leading-snug font-medium ${selected ? "text-white" : "text-slate-200"}`;
+        }
+      });
+
+      // Avança automaticamente após breve confirmação visual
+      setTimeout(() => {
+        state.isAdvancing = false;
+        advanceFromQuestion();
+      }, 240);
+    }
+
+    function advanceFromQuestion() {
+      if (state.currentQuestionIndex < PERGUNTAS.length - 1) {
+        state.currentQuestionIndex += 1;
+        persistState();
+        renderQuestion();
+      } else {
+        // Preenche campos caso já existam no estado
+        els.inputNome.value = state.lead.nome || "";
+        els.inputEmpresa.value = state.lead.empresa || "";
+        els.inputInstagram.value = state.lead.instagram || "";
+        els.leadError.classList.add("hidden");
+        showScreen("lead");
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DO RESULTADO
+    // =========================================================================
+    function renderResult() {
+      const results = calculateResults();
+      const { total, pillarsList, weakestTwo, weakestIds, level } = results;
+
+      // Cabeçalho personalizado
+      const igFormatted = normalizeInstagram(state.lead.instagram);
+      els.resultUserSubtitle.textContent = `${state.lead.empresa} • ${igFormatted}`;
+
+      // Nível e descrição
+      els.scoreLevelBadge.className = `inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold sm:text-sm ${level.badgeClasses}`;
+      els.scoreLevelBadge.innerHTML = `
+        <span class="h-2 w-2 rounded-full ${level.dotClass}"></span>
+        <span>${level.label}</span>
+      `;
+      els.scoreLevelDesc.textContent = level.desc;
+
+      // Medidor circular SVG (circunferência = 2 * PI * 82 = 515.22)
+      const circumference = 2 * Math.PI * 82;
+      els.scoreGaugeArc.setAttribute("stroke", level.colorHex);
+      els.scoreGaugeArc.style.strokeDasharray = String(circumference);
+      els.scoreGaugeArc.style.strokeDashoffset = String(circumference);
+
+      // Animação da pontuação numérica e do arco SVG
+      animateScore(total, circumference);
+
+      // Gráfico de barras horizontais dos 4 pilares
+      els.pillarsChart.innerHTML = "";
+      pillarsList.forEach((pilar) => {
+        const isWeakest = weakestIds.has(pilar.id) && pilar.nota < 25;
+        const percent = Math.min(100, Math.max(0, (pilar.nota / 25) * 100));
+
+        let barColorClass = "bg-emerald-500";
+        let scoreTextClass = "text-emerald-300";
+        let badgeHtml = "";
+
+        if (isWeakest) {
+          const isCritical = pilar.nota <= 12.5;
+          barColorClass = isCritical
+            ? "bg-gradient-to-r from-red-500 to-rose-400"
+            : "bg-gradient-to-r from-amber-500 to-orange-400";
+          scoreTextClass = isCritical ? "text-red-300" : "text-amber-300";
+          badgeHtml = `
+            <span class="mt-1 inline-flex w-fit items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+              isCritical
+                ? "border border-red-500/35 bg-red-500/15 text-red-300"
+                : "border border-amber-500/35 bg-amber-500/15 text-amber-300"
+            }">
+              Gargalo Prioritário
+            </span>
+          `;
+        } else if (pilar.nota < 18) {
+          barColorClass = "bg-sky-400";
+          scoreTextClass = "text-sky-300";
+        }
+
+        const row = document.createElement("div");
+        row.className = `rounded-2xl p-3.5 ${
+          isWeakest ? "border border-amber-500/20 bg-slate-800/45" : "bg-slate-950/35"
+        }`;
+        row.innerHTML = `
+          <div class="mb-2.5 flex items-start justify-between gap-3">
+            <div class="flex min-w-0 flex-col">
+              <span class="text-xs font-bold leading-snug text-slate-100 sm:text-[13px]">${pilar.nome}</span>
+              ${badgeHtml}
+            </div>
+            <span class="shrink-0 text-xs font-extrabold tabular-nums ${scoreTextClass}">${formatScore(pilar.nota)}/25</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div
+              class="pillar-bar-fill h-full rounded-full ${barColorClass}"
+              data-target-width="${percent}%"
+              style="width: 0%"
+            ></div>
+          </div>
+        `;
+        els.pillarsChart.appendChild(row);
+      });
+
+      // Dispara animação das barras horizontais
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const fills = els.pillarsChart.querySelectorAll(".pillar-bar-fill");
+          fills.forEach((el) => {
+            el.style.width = el.dataset.targetWidth;
+          });
+        }, 120);
+      });
+
+      // 3 Ações Imediatas Recomendadas (dinâmicas com base nos 2 pilares mais fracos)
+      let acoes = [];
+      if (total >= 90) {
+        acoes = ACOES_ESCALA_AVANCADA;
+      } else {
+        const gargalo1 = weakestTwo[0];
+        const gargalo2 = weakestTwo[1];
+        acoes = [
+          {
+            pilar: gargalo1.nome,
+            ...ACOES_POR_PILAR[gargalo1.id][0]
+          },
+          {
+            pilar: gargalo2.nome,
+            ...ACOES_POR_PILAR[gargalo2.id][0]
+          },
+          {
+            pilar: gargalo1.nome,
+            ...ACOES_POR_PILAR[gargalo1.id][1]
+          }
+        ];
+      }
+
+      els.recommendedActions.innerHTML = "";
+      acoes.forEach((acao, index) => {
+        const item = document.createElement("div");
+        item.className = "flex items-start gap-3 rounded-2xl border border-slate-800/90 bg-slate-950/50 p-3.5";
+        item.innerHTML = `
+          <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-extrabold text-emerald-400 ring-1 ring-emerald-500/30">
+            ${index + 1}
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${acao.pilar}</span>
+            <h4 class="mt-0.5 text-[13px] font-bold leading-snug text-white">${acao.titulo}</h4>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">${acao.descricao}</p>
+          </div>
+        `;
+        els.recommendedActions.appendChild(item);
+      });
+
+      // Monta link do WhatsApp com mensagem completa e codificada
+      const cleanPhone = String(CONFIG.whatsappNumero).replace(/\D/g, "");
+      const pillarsSummaryLines = total === 100
+        ? [
+            `✅ Pontuação máxima (25/25) nos 4 pilares — foco em escala avançada.`
+          ]
+        : [
+            `⚠️ 2 Pilares Mais Fracos:`,
+            `1) ${weakestTwo[0].nome} (${formatScore(weakestTwo[0].nota)}/25)`,
+            `2) ${weakestTwo[1].nome} (${formatScore(weakestTwo[1].nota)}/25)`
+          ];
+
+      const whatsappMsg = [
+        `Olá, equipe da ${CONFIG.nomeAgencia}! Acabei de fazer o Diagnóstico Gratuito de Marketing & Vendas e quero agendar minha reunião.`,
+        ``,
+        `👤 Nome: ${state.lead.nome}`,
+        `🏢 Empresa: ${state.lead.empresa}`,
+        `📱 Instagram: ${igFormatted}`,
+        `📊 Nota Geral: ${formatScore(total)}/100 (${level.label})`,
+        ...pillarsSummaryLines
+      ].join("\n");
+
+      const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappMsg)}`;
+      els.btnWhatsappCta.href = whatsappUrl;
+    }
+
+    function animateScore(targetScore, circumference) {
+      const duration = 1100;
+      const startTime = performance.now();
+
+      // Inicia transição suave do arco SVG
+      const targetOffset = circumference - (targetScore / 100) * circumference;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          els.scoreGaugeArc.style.strokeDashoffset = String(targetOffset);
+        }, 80);
+      });
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentVal = targetScore * eased;
+
+        if (progress < 1) {
+          els.scoreNumber.textContent = String(Math.round(currentVal));
+          requestAnimationFrame(tick);
+        } else {
+          els.scoreNumber.textContent = formatScore(targetScore);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA SEGURA
+    // =========================================================================
+    function persistState() {
+      safeStorageSet(STORAGE_KEY, {
+        answers: state.answers,
+        lead: state.lead
+      });
+    }
+
+    function loadSavedLead() {
+      const saved = safeStorageGet(STORAGE_KEY);
+      if (saved && saved.lead) {
+        state.lead = {
+          nome: saved.lead.nome || "",
+          empresa: saved.lead.empresa || "",
+          instagram: saved.lead.instagram || ""
+        };
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS E INICIALIZAÇÃO
+    // =========================================================================
+    function init() {
+      // Aplica CONFIG no layout
+      els.agencyHeader.textContent = CONFIG.nomeAgencia;
+      els.agencyCta.textContent = CONFIG.nomeAgencia;
+      els.agencyFooter.textContent = CONFIG.nomeAgencia;
+      els.btnWhatsappText.textContent = CONFIG.textoBotaoFinal;
+      els.footerYear.textContent = String(new Date().getFullYear());
+
+      loadSavedLead();
+
+      // Iniciar quiz
+      els.btnStart.addEventListener("click", () => {
+        state.currentQuestionIndex = 0;
+        renderQuestion();
+        showScreen("quiz");
+      });
+
+      // Voltar pergunta
+      els.btnPrev.addEventListener("click", () => {
+        if (state.currentQuestionIndex > 0) {
+          state.currentQuestionIndex -= 1;
+          renderQuestion();
+        }
+      });
+
+      // Avançar pergunta (quando já selecionada)
+      els.btnNext.addEventListener("click", () => {
+        if (state.answers[state.currentQuestionIndex] !== null) {
+          advanceFromQuestion();
+        }
+      });
+
+      // Voltar do formulário de lead para a última pergunta
+      els.btnBackToQuiz.addEventListener("click", () => {
+        state.currentQuestionIndex = PERGUNTAS.length - 1;
+        renderQuestion();
+        showScreen("quiz");
+      });
+
+      // Envio do formulário de identificação
+      els.leadForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nome = els.inputNome.value.trim();
+        const empresa = els.inputEmpresa.value.trim();
+        const instagramRaw = els.inputInstagram.value.trim();
+        const instagram = normalizeInstagram(instagramRaw);
+
+        if (!nome || !empresa || !instagram) {
+          els.leadError.textContent = "Por favor, preencha seu nome, nome da empresa e o @ do Instagram para liberar o diagnóstico.";
+          els.leadError.classList.remove("hidden");
+          return;
+        }
+
+        els.leadError.classList.add("hidden");
+        state.lead = { nome, empresa, instagram };
+        persistState();
+
+        showScreen("result");
+        // Aguarda tela ficar visível para iniciar animação do medidor e barras
+        setTimeout(() => {
+          renderResult();
+        }, 220);
+      });
+
+      // Refazer diagnóstico
+      els.btnRestart.addEventListener("click", () => {
+        state.answers = new Array(PERGUNTAS.length).fill(null);
+        state.currentQuestionIndex = 0;
+        state.isAdvancing = false;
+        state.lead = { nome: "", empresa: "", instagram: "" };
+        els.inputNome.value = "";
+        els.inputEmpresa.value = "";
+        els.inputInstagram.value = "";
+        els.leadError.classList.add("hidden");
+        safeStorageRemove(STORAGE_KEY);
+        showScreen("start");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
